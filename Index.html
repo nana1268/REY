@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -299,7 +298,7 @@
   <div class="load-title px-title">
     <span style="color:#f096b0;">&#10047;</span> VOXEL BOUQUET
   </div>
-  <div class="load-msg" id="load-msg">Opening the box…</div>
+  <div class="load-msg" id="load-msg">Opening the boxâŚ</div>
   <div class="load-bar"><div class="load-bar-fill" id="load-fill"></div></div>
 </div>
 
@@ -308,20 +307,20 @@
 
 <!-- Bottom Control Bar -->
 <div id="control-bar">
-  <button class="bar-btn" id="btn-pause" title="Space">⏸ Pause</button>
-  <button class="bar-btn icon-only" id="btn-slower" title="Left arrow">−</button>
-  <span class="bar-speed" id="speed-readout">22°/s</span>
+  <button class="bar-btn" id="btn-pause" title="Space">â¸ Pause</button>
+  <button class="bar-btn icon-only" id="btn-slower" title="Left arrow">â</button>
+  <span class="bar-speed" id="speed-readout">22Â°/s</span>
   <button class="bar-btn icon-only" id="btn-faster" title="Right arrow">+</button>
-  <button class="bar-btn icon-only" id="btn-reverse" title="R">⇄</button>
+  <button class="bar-btn icon-only" id="btn-reverse" title="R">â</button>
   <div class="bar-sep"></div>
-  <button class="bar-btn" id="btn-design" title="D">🎨 Design</button>
+  <button class="bar-btn" id="btn-design" title="D">đ¨ Design</button>
   <button class="bar-btn" id="btn-tag" title="Tab">
     <span class="toggle-pill on" id="tag-pill"></span> Tag
   </button>
-  <button class="bar-btn" id="btn-write" title="Enter">✎ Write</button>
-  <button class="bar-btn" id="btn-closeup" title="C">🔍 Close-up</button>
+  <button class="bar-btn" id="btn-write" title="Enter">â Write</button>
+  <button class="bar-btn" id="btn-closeup" title="C">đ Close-up</button>
   <div class="bar-sep"></div>
-  <button class="bar-btn icon-only" id="btn-full" title="F">⛶</button>
+  <button class="bar-btn icon-only" id="btn-full" title="F">âś</button>
   <button class="bar-btn icon-only" id="btn-help" title="H">?</button>
 </div>
 
@@ -332,13 +331,13 @@
       <div class="panel-title px-title">DESIGN</div>
       <div class="panel-sub" id="panel-status">Pick your flowers, wrapping and bow</div>
     </div>
-    <button class="close-btn" id="panel-close" title="Close (Esc)">✕</button>
+    <button class="close-btn" id="panel-close" title="Close (Esc)">â</button>
   </div>
   <div class="panel-tabs">
-    <button class="tab-btn active" data-tab="Presets"><span>💐</span>Presets</button>
-    <button class="tab-btn" data-tab="Flowers"><span>🌹</span>Flowers</button>
-    <button class="tab-btn" data-tab="Wrapping"><span>🎀</span>Wrapping</button>
-    <button class="tab-btn" data-tab="Bow"><span>🎗️</span>Bow</button>
+    <button class="tab-btn active" data-tab="Presets"><span>đ</span>Presets</button>
+    <button class="tab-btn" data-tab="Flowers"><span>đš</span>Flowers</button>
+    <button class="tab-btn" data-tab="Wrapping"><span>đ</span>Wrapping</button>
+    <button class="tab-btn" data-tab="Bow"><span>đď¸</span>Bow</button>
   </div>
   <div class="panel-body" id="panel-body"></div>
   <div class="panel-footer">
@@ -354,7 +353,7 @@
       <div class="modal-title px-title">WRITE YOUR MESSAGE</div>
       <span id="char-count" style="font-size:12px;color:var(--ui-dim);">0 / 40</span>
     </div>
-    <input type="text" class="msg-input" id="msg-input" maxlength="40" placeholder="Type here…" autocomplete="off" />
+    <input type="text" class="msg-input" id="msg-input" maxlength="40" placeholder="Type hereâŚ" autocomplete="off" />
     <div class="msg-hint">Letters, numbers, spaces and - . , ! ? ' &amp; + &nbsp;&nbsp;&nbsp; <strong>*</strong> makes a heart</div>
     <div class="modal-actions">
       <button class="btn-secondary" id="msg-cancel">Cancel (Esc)</button>
@@ -385,7 +384,7 @@
       <div>
         <div class="help-sec">Rotation</div>
         <div class="help-row"><span class="keycap">Space</span> Pause / play</div>
-        <div class="help-row"><span class="keycap">← →</span> Slower / faster</div>
+        <div class="help-row"><span class="keycap">â â</span> Slower / faster</div>
         <div class="help-row"><span class="keycap">R</span> Reverse direction</div>
         <div class="help-sec">Window</div>
         <div class="help-row"><span class="keycap">S</span> Shadows on / off</div>
@@ -399,7 +398,7 @@
 
 <script>
 // =============================================================================
-//  VOXEL BOUQUET — Web Edition (Three.js)
+//  VOXEL BOUQUET â Web Edition (Three.js)
 //  Faithful port of the Python ModernGL / pygame-ce voxel bouquet
 // =============================================================================
 (() => {
@@ -1742,15 +1741,15 @@
   }
 
   function updateBarUI() {
-    btnPause.textContent = paused ? "▶ Play" : "⏸ Pause";
-    speedReadout.textContent = `${Math.round(speed)}°/s`;
+    btnPause.textContent = paused ? "âś Play" : "â¸ Pause";
+    speedReadout.textContent = `${Math.round(speed)}Â°/s`;
     tagPill.classList.toggle("on", tagOn);
     document.getElementById("btn-design").classList.toggle("active", panelOpen);
     document.getElementById("btn-closeup").classList.toggle("active", closeup);
   }
 
   function scheduleRebuild() {
-    panelStatus.textContent = "Building your bouquet…";
+    panelStatus.textContent = "Building your bouquetâŚ";
     panelStatus.classList.add("building");
     setTimeout(() => {
       rebuildBouquet(design, () => {
@@ -1879,7 +1878,7 @@
       addHead("Flowers", `${design.kinds.length} chosen`);
       const grid = document.createElement("div");
       grid.className = "grid-3";
-      const emoji = { Roses: "🌹", Blossoms: "🌸", Tulips: "🌷", Daisies: "🌼", Lavender: "💜", "Baby's breath": "🤍" };
+      const emoji = { Roses: "đš", Blossoms: "đ¸", Tulips: "đˇ", Daisies: "đź", Lavender: "đ", "Baby's breath": "đ¤" };
       for (const k of Object.keys(FLOWER_KINDS)) {
         const sel = design.kinds.includes(k);
         const btn = document.createElement("button");
@@ -1943,7 +1942,7 @@
       addHead("Wrapping Style");
       const g1 = document.createElement("div");
       g1.className = "grid-4";
-      const icons = { None: "🌿", Paper: "📄", Cone: "🍦", Ruffle: "🌺" };
+      const icons = { None: "đż", Paper: "đ", Cone: "đŚ", Ruffle: "đş" };
       for (const s of WRAP_STYLES) {
         const btn = document.createElement("button");
         btn.className = "tile" + (design.wrap_style === s ? " selected" : "");
@@ -1976,7 +1975,7 @@
       addHead("Ribbon & Bow");
       const g1 = document.createElement("div");
       g1.className = "grid-4";
-      const icons = { None: "∅", Band: "➖", Bow: "🎀", Grand: "✨" };
+      const icons = { None: "â", Band: "â", Bow: "đ", Grand: "â¨" };
       for (const s of BOW_STYLES) {
         const btn = document.createElement("button");
         btn.className = "tile" + (design.bow_style === s ? " selected" : "");
@@ -2205,4 +2204,27 @@
   // ---------------------------------------------------------------------------
   //  INITIALIZE
   // ---------------------------------------------------------------------------
-  window.
+  window.addEventListener("load", () => {
+    const loadMsg = document.getElementById("load-msg");
+    const loadFill = document.getElementById("load-fill");
+    loadMsg.textContent = "Assembling the bricksâŚ";
+    loadFill.style.width = "55%";
+
+    setTimeout(() => {
+      rebuildBouquet(design, () => {
+        loadMsg.textContent = "Wrapping it upâŚ";
+        loadFill.style.width = "100%";
+        renderPanel();
+        updateBarUI();
+        setTimeout(() => {
+          document.getElementById("loading-overlay").classList.add("hidden");
+          showToast("Press Enter to write your own message", 3500);
+        }, 250);
+        animate();
+      });
+    }, 60);
+  });
+})();
+</script>
+</body>
+</html>
